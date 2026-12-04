@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Jobs in Belgium - Care Jobs EU</title>
+<meta name="description" content="Healthcare jobs in Belgium. Find healthcare positions with good salaries and accommodation. Apply now!">
+<link rel="canonical" href="https://careworkers.eu/BE/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#065f46;--accent:#10b981;--light:#f8fafc;--dark:#1e293b}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;color:var(--dark);background:var(--light)}
+.header{background:var(--primary);color:#fff;padding:15px 20px}
+.header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.4rem;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav a{color:#fff;text-decoration:none;margin-left:20px}
+.hero{background:linear-gradient(135deg,var(--primary) 0%,#1e3a5f 100%);color:#fff;padding:50px 20px;text-align:center}
+.hero h1{font-size:2.2rem;margin-bottom:10px}
+.hero .flag{font-size:4rem;margin-bottom:15px}
+.content{max-width:1000px;margin:0 auto;padding:30px 20px}
+.section{background:#fff;border-radius:10px;padding:25px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.section h2{color:var(--primary);margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:15px 0}
+.info-card{background:var(--light);padding:15px;border-radius:8px;text-align:center}
+.info-card .value{font-size:1.5rem;font-weight:bold;color:var(--accent)}
+.info-card .label{font-size:0.9rem;color:#666}
+.job-list{margin:20px 0}
+.job-item{background:var(--light);padding:15px;border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.job-item h3{color:var(--primary);font-size:1rem}
+.job-meta{font-size:0.85rem;color:#666}
+.apply-btn{padding:8px 20px;background:var(--accent);color:#fff;text-decoration:none;border-radius:5px;font-weight:500}
+.cta-box{background:var(--primary);color:#fff;padding:25px;border-radius:10px;text-align:center;margin:30px 0}
+.cta-btn{display:inline-block;padding:12px 30px;background:var(--accent);color:#fff;text-decoration:none;border-radius:6px;font-weight:600;margin-top:10px}
+.footer{background:var(--dark);color:#fff;padding:20px;text-align:center}
+.footer a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #e2e8f0}
+th{background:var(--primary);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="header-content">
+<a href="/" class="logo">👨‍⚕️ Care <span>EU</span></a>
+<nav class="nav">
+<a href="/">All Jobs</a>
+<a href="/visa/">Visa Guide</a>
+<a href="/salary/">Salaries</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="flag">🇧🇪</div>
+<h1>Healthcare Jobs in Belgium</h1>
+<p>50+ positions available with visa sponsorship</p>
+</section>
+
+<div class="content">
+
+<div class="section">
+<h2>Why Work in Belgium?</h2>
+<div class="info-grid">
+<div class="info-card">
+<div class="value">2,300-3,400</div>
+<div class="label">Monthly Salary (EUR)</div>
+</div>
+<div class="info-card">
+<div class="value">€2,030</div>
+<div class="label">Minimum Wage</div>
+</div>
+<div class="info-card">
+<div class="value">20</div>
+<div class="label">Vacation Days</div>
+</div>
+<div class="info-card">
+<div class="value">4-6 weeks</div>
+<div class="label">Visa Processing</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Available Healthcare Jobs</h2>
+<div class="job-list" id="jobList">
+<!-- Jobs loaded dynamically -->
+<p>Loading jobs...</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Working in Belgium</h2>
+<table>
+<tr><th>Aspect</th><th>Details</th></tr>
+<tr><td>Language</td><td>Dutch/French (English often sufficient)</td></tr>
+<tr><td>Work Hours</td><td>38-40 hours/week</td></tr>
+<tr><td>Overtime</td><td>125-150% pay</td></tr>
+<tr><td>Health Insurance</td><td>Mandatory, employer-provided</td></tr>
+<tr><td>Accommodation</td><td>Often provided by employer</td></tr>
+</table>
+</div>
+
+<div class="cta-box">
+<h2>Ready to Work in Belgium?</h2>
+<p>Apply now and start your career in Europe</p>
+<a href="https://interjob.ro/apply.html" class="cta-btn">Apply Now</a>
+</div>
+
+</div>
+
+<footer class="footer">
+<p>Care Jobs EU - Jobs in Belgium</p>
+<p style="margin-top:10px"><a href="/">All Jobs</a> | <a href="/visa/">Visa</a> | <a href="https://interjob.ro/apply.html">Apply</a></p>
+</footer>
+
+<script>
+// Load jobs for this country
+fetch('/jobs/jobs.json')
+    .then(r => r.json())
+    .then(jobs => {
+        const countryJobs = jobs.filter(j =>
+            j.country === 'BE' ||
+            j.location?.includes('Belgium')
+        ).slice(0, 20);
+
+        const list = document.getElementById('jobList');
+        if (countryJobs.length === 0) {
+            list.innerHTML = '<p>No jobs currently available. Check back soon!</p>';
+            return;
+        }
+
+        list.innerHTML = countryJobs.map(j => `
+            <div class="job-item">
+                <div>
+                    <h3>${j.title}</h3>
+                    <div class="job-meta">${j.company || 'Company'} • ${j.city || 'Belgium'}</div>
+                </div>
+                <a href="https://interjob.ro/apply.html" class="apply-btn">Apply</a>
+            </div>
+        `).join('');
+    })
+    .catch(() => {
+        document.getElementById('jobList').innerHTML = '<p>Jobs available - <a href="https://interjob.ro/apply.html">Apply here</a></p>';
+    });
+</script>
+
+</body>
+</html>
